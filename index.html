@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Strength Analyzer</title>
+
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #f4f4f4;
+display: flex;
+justify-content: center;
+margin-top: 50px;
+}
+
+.container {
+background: white;
+padding: 30px;
+border-radius: 10px;
+width: 500px;
+box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+h1 {
+text-align: center;
+}
+
+input {
+width: 100%;
+padding: 12px;
+margin-top: 10px;
+font-size: 16px;
+}
+
+button {
+margin-top: 15px;
+width: 100%;
+padding: 12px;
+border: none;
+background: #0078d7;
+color: white;
+font-size: 16px;
+cursor: pointer;
+}
+
+button:hover {
+background: #005bb5;
+}
+
+.result {
+margin-top: 20px;
+}
+
+.weak { color: red; }
+.medium { color: orange; }
+.strong { color: green; }
+
+ul {
+margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Password Strength Analyzer</h1>
+
+<input type="password" id="password" placeholder="Πληκτρολόγησε τον κωδικό σου">
+
+<button onclick="analyzePassword()">
+Έλεγχος Κωδικού
+</button>
+
+<div id="result" class="result"></div>
+</div>
+
+<script>
+
+function analyzePassword() {
+
+const password = document.getElementById("password").value;
+
+let score = 0;
+let suggestions = [];
+
+if(password.length >= 8){
+score++;
+} else {
+suggestions.push("Χρησιμοποίησε τουλάχιστον 8 χαρακτήρες.");
+}
+
+if(/[a-z]/.test(password)){
+score++;
+} else {
+suggestions.push("Πρόσθεσε πεζά γράμματα.");
+}
+
+if(/[A-Z]/.test(password)){
+score++;
+} else {
+suggestions.push("Πρόσθεσε κεφαλαία γράμματα.");
+}
+
+if(/[0-9]/.test(password)){
+score++;
+} else {
+suggestions.push("Πρόσθεσε αριθμούς.");
+}
+
+if(/[^A-Za-z0-9]/.test(password)){
+score++;
+} else {
+suggestions.push("Πρόσθεσε ειδικούς χαρακτήρες.");
+}
+
+let strength = "";
+let cssClass = "";
+
+if(score <= 2){
+strength = "Αδύναμος Κωδικός";
+cssClass = "weak";
+}
+else if(score <= 4){
+strength = "Μέτριος Κωδικός";
+cssClass = "medium";
+}
+else{
+strength = "Πολύ Ισχυρός Κωδικός";
+cssClass = "strong";
+}
+
+let html = `
+<h3 class="${cssClass}">
+${strength}
+</h3>
+
+<p>Βαθμολογία: ${score}/5</p>
+`;
+
+if(suggestions.length > 0){
+
+html += "<h4>Προτάσεις Βελτίωσης:</h4><ul>";
+
+suggestions.forEach(item => {
+html += `<li>${item}</li>`;
+});
+
+html += "</ul>";
+}
+
+document.getElementById("result").innerHTML = html;
+}
+
+</script>
+
+</body>
+</html>
